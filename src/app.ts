@@ -4,11 +4,15 @@ import {logURL} from './middleware/log.middleware';
 import swaggerUi from 'swagger-ui-express';
 import {swaggerSpec} from './config/swagger';
 import cors from 'Cors';
+import cookierParser from 'cookie-parser';
+import { env } from "./config/env";
 
 export const app: Application = express();
 
 app.use(express.json());
-app.use(cors());
+app.use(cookierParser());
+app.use(cors( {origin: env.frontendUrl,   
+    credentials: true}))
 app.use('/api/v1/dishes', logURL, dishRoutes);
 app.use(logURL);
 app.use(

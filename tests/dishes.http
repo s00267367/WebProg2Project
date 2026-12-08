@@ -309,28 +309,28 @@ x-api-key: 1234567890
 GET  {{endpoint}}/{{newDish}} HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/menu/breakfast HTTP/3.0
+GET  {{endpoint}}?menu=breakfast HTTP/3.0
 content-type: application/json
 ###
 GET  {{endpoint}}?menu=lunch&special=true HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/menu/dinner HTTP/3.0
+GET  {{endpoint}}?menu=dinner HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/menu/dessert HTTP/3.0
+GET  {{endpoint}}?menu=dessert HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/menu/g HTTP/3.0
+GET  {{endpoint}}?menu=g HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/special/true HTTP/3.0
+GET  {{endpoint}}?special=true HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/special/false HTTP/3.0
+GET  {{endpoint}}?special=false HTTP/3.0
 content-type: application/json
 ###
-GET  {{endpoint}}/special/notbool HTTP/3.0
+GET  {{endpoint}}?special=notbool HTTP/3.0
 content-type: application/json
 ###
 
