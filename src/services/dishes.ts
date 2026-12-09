@@ -20,34 +20,13 @@ export class DishService {
       filter['availability.special'] = special;
     }
 
-    return await DishModel.find(filter);
+    return await DishModel.find(filter).populate('ownerId', 'name').lean();
   }
 
   async getDishById(id: string): Promise<IDish> {
-    const dish = await DishModel.findById(id).lean();
+    const dish = await DishModel.findById(id).populate('ownerId', 'name').lean();
     if(!dish) throw new NotFoundError('Dish');
     return dish;
-  }
-
-  async getDishesByMenu(menu: string): Promise<IDish[]> {
-    const dishes = await DishModel.find({ 'availability.menu': menu }).lean();
-    if(!dishes) throw new NotFoundError('Dishes');
-    return dishes;
-  }
-
-  //Note: validate in middleware
-  async getDishesBySpecial(special: string): Promise<IDish[]> {
-    if(special !== 'true' && special !== 'false'){
-      throw new Error('Invalid special value. Must be "true" or "false".');
-    }
-    let boolSpecial:boolean;
-    if(special === 'true'){
-      boolSpecial = true;
-    }
-    else{
-      boolSpecial = false;
-    }
-    return await DishModel.find({ 'availability.special': boolSpecial }).lean();
   }
 
   async createDish(dishData: Omit<IDish, 'ownerId'>, userId: string): Promise<HydratedDocument<IDish>> {
