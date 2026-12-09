@@ -1,0 +1,60 @@
+@endpoint = http://localhost:3000/api/v1
+
+###
+# @name registerUser
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john33.doe@example.com",
+  "password": "securepassword"
+}
+
+###
+# @name registerUserShortPassword
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+x-api-key: 1234567890
+
+{
+  "name": "John Doe",
+  "email": "john2000.doe@example.com",
+  "password": "idk"
+}
+
+###
+# @name login
+
+POST {{endpoint}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "john2.doe@example.com",
+    "password": "securepassword"
+}
+###
+@cookieValue = {{login.response.headers.Set-Cookie}}
+@accessToken = {{login.response.body.token}}
+
+DELETE {{endpoint}}/cars/6ab39ecab3abee1344f46830 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# @name getME
+GET {{endpoint}}/auth/me HTTP/1.1
+content-type: application/json
+x-api-key: 1234567890
+Authorization: Bearer {{accessToken}}
+
+
+###
+# @name refreshToken
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+# @name logout
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}

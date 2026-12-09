@@ -1,5 +1,6 @@
 import express, {Application, Request, Response} from "express" ;
 import dishRoutes from "./routes/dishes";
+import authRoutes from './routes/auth';
 import {logURL} from './middleware/log.middleware';
 import swaggerUi from 'swagger-ui-express';
 import {swaggerSpec} from './config/swagger';
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use(cookierParser());
 app.use(cors( {origin: env.frontendUrl,   
     credentials: true}))
+app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/dishes', logURL, dishRoutes);
 app.use(logURL);
 app.use(

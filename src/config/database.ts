@@ -2,7 +2,7 @@ import {env} from '../config/env';
 
 import mongoose from 'mongoose';
 
-const uri = env.mongoURI ;
+const uri = env.mongoUri;
 
 export const connectDB = async (): Promise<void> => {
   try {
