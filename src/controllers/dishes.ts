@@ -33,9 +33,10 @@ export class DishController {
         description: Internal server error
  */
   getDishes = async (req: Request, res: Response): Promise<void> => {
-    const { menu, special } = req.query;
+    const { search, menu, special } = req.query;
 
     const dishes = await dishService.getDishes(
+      search as string | undefined,
       menu as string | undefined,
       special === undefined ? undefined : special === 'true'
     );

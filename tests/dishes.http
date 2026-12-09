@@ -318,6 +318,9 @@ content-type: application/json
 GET  {{endpoint}}?menu=dinner HTTP/3.0
 content-type: application/json
 ###
+GET  {{endpoint}}?search=ban HTTP/3.0
+content-type: application/json
+###
 GET  {{endpoint}}?menu=dessert HTTP/3.0
 content-type: application/json
 ###

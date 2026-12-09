@@ -4,8 +4,13 @@ import { NotFoundError } from '../utils/app-error';
 
 export class DishService {
 
-  async getDishes(menu?:string, special? :boolean): Promise<IDish[]> {
+  async getDishes(search?:string, menu?:string, special? :boolean): Promise<IDish[]> {
     const filter: Record<string, unknown> = {};
+
+    if (search !== undefined) {
+      search = search.trim();
+      filter['name'] = { $regex: search, $options: 'i' };
+    }
 
     if (menu !== undefined) {
       filter['availability.menu'] = menu;

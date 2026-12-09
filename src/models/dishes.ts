@@ -26,6 +26,7 @@ export interface IDish {
 
 export const dishQuerySchema = z.object({
   query: z.object({
+    search: z.string().optional(),
     menu: z.enum(['lunch', 'breakfast', 'dinner', 'dessert']).optional(),
     special: z.enum(['true', 'false']).optional()
   })
