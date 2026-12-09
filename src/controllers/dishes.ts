@@ -14,6 +14,11 @@ export class DishController {
       - dishes
     parameters:
       - in: query
+        name: search
+        required: false
+        schema:
+          type: string
+      - in: query
         name: menu
         required: false
         schema:
@@ -77,6 +82,8 @@ export class DishController {
  *     summary: Create a new dish
  *     tags:
  *       - dishes
+ *    security:
+ *     - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -88,14 +95,16 @@ export class DishController {
  *         description: Successfully created dish
  *       400:
  *         description: Bad request
+ *       401:
+ *         description: Missing or invalid authentication token
  *       500:
  *         description: Internal server error
  */
 
   createDish = async (req: Request, res: Response): Promise<void> => {
-    const newDish = await dishService.createDish(req.body);
+    const newDish = await dishService.createDish(req.body, req.user!.sub);
     res.status(201).json(newDish);
- };
+  };
 
  /**
  * @openapi
@@ -110,6 +119,8 @@ export class DishController {
  *         required: true
  *         schema:
  *           type: string
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -121,6 +132,10 @@ export class DishController {
  *         description: Successfully updated dish
  *       400:
  *         description: Bad request
+ *       401:
+ *         description: Missing or invalid authentication token
+ *       403:
+ *         description: Forbidden - user does not own the dish
  *       404:
  *         description: Dish not found
  *       500:
@@ -128,9 +143,10 @@ export class DishController {
  */
   updateDish = async (req: Request, res: Response): Promise<void> => {
     const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-    const updatedDish = await dishService.updateDish(id, req.body);
+    const updatedDish = await dishService.updateDish(id, req.body, req.user!.sub);
     res.status(200).json(updatedDish);
   };
+
 /**
 * @openapi
 * /dishes/{id}:
@@ -138,6 +154,8 @@ export class DishController {
 *     summary: Delete a dish by ID
 *     tags:
 *       - dishes
+*     security:
+*       - bearerAuth: []
 *     parameters:
 *       - in: path
 *         name: id
@@ -147,6 +165,10 @@ export class DishController {
 *     responses:
 *       200:
 *         description: Dish deleted successfully
+*       401:
+*         description: Missing or invalid authentication token
+*       403:
+*         description: Forbidden - user does not own the dish
 *       404:
 *         description: Dish not found
 *       500:
@@ -155,7 +177,7 @@ export class DishController {
 
   deleteDish = async (req: Request, res: Response): Promise<void> => {
     const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-    const deletedDish = await dishService.deleteDish(id);
+    const deletedDish = await dishService.deleteDish(id, req.user!.sub);
     res.status(200).json(deletedDish);
   };
 }

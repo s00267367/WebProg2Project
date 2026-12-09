@@ -17,6 +17,7 @@ interface IAvailability {
 }
 
 export interface IDish {
+  ownerId: { type: Schema.Types.ObjectId, ref: 'User', required: true }
   name: string;
   price: number;
   ingredients: IIngredient[];

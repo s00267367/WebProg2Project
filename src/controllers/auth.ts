@@ -42,11 +42,10 @@ export class AuthController {
  */
 
   register = async (req: Request, res: Response): Promise<void> => {
+    const { name, email, password } = req.body;
+    const user = await authService.register(name, email, password);
 
-      const { name, email, password } = req.body;
-      const user = await authService.register(name, email, password);
-
-      res.status(201).json(user);
+    res.status(201).json(user);
   };
 
   /**
@@ -74,11 +73,11 @@ export class AuthController {
  */
 
   login = async (req: Request, res: Response): Promise<void> => {
-      const { email, password } = req.body;
-      const {accessToken, refreshToken} =  await authService.login(email, password);
+    const { email, password } = req.body;
+    const {accessToken, refreshToken} =  await authService.login(email, password);
 
-      res.cookie(REFRESH_COOKIE, refreshToken, refreshCookieOptions);
-      res.status(200).json({ token :accessToken });
+    res.cookie(REFRESH_COOKIE, refreshToken, refreshCookieOptions);
+    res.status(200).json({ token :accessToken });
   };
 
   /**
@@ -139,6 +138,8 @@ export class AuthController {
    *     summary: Get the logged-in user
    *     tags:
    *       - Auth
+   *     security:
+   *       - bearerAuth: []
    *     responses:
    *       200:
    *         description: The user the token belongs to
@@ -147,11 +148,10 @@ export class AuthController {
    */
  
   me = async (req: Request, res: Response): Promise<void> => {
- 
-      // req.user was set by authenticateJWT
-      const user = await authService.getUserById(req.user!.sub);
- 
-      res.status(200).json(user);
+    // req.user was set by authenticateJWT
+    const user = await authService.getUserById(req.user!.sub);
+
+    res.status(200).json(user);
   };
 
 }
