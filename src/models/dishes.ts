@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose';
+import { Schema, Types, model } from 'mongoose';
 import {z} from 'zod';
 
 interface IIngredient {
@@ -17,7 +17,7 @@ interface IAvailability {
 }
 
 export interface IDish {
-  ownerId: { type: Schema.Types.ObjectId, ref: 'User', required: true }
+  ownerId: Types.ObjectId;
   name: string;
   price: number;
   ingredients: IIngredient[];
@@ -223,6 +223,7 @@ export const updateDishZSchema= z.object({
 
 const dishSchema = new Schema<IDish>(
   {
+    ownerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     name: { type: String, required: true },
     price: { type: Number, required: true },
     ingredients: [{ type: Object, required: true }],
