@@ -117,15 +117,15 @@ export const dishParamsSchema = z.object({
  */
 export const createDishZSchema= z.object({
   body: z.object({
-    name: z.string().min(1),
+    name: z.string().trim().min(2),
     price: z.number().min(0),
     ingredients: z.array(z.object({
-      name: z.string().min(1),
-      quantity: z.string().min(1)
+      name: z.string().trim().min(1),
+      quantity: z.string().trim().min(2)
     })),
     allergens: z.array(z.object({
-      name: z.string().min(1),
-      ingredients: z.array(z.string().min(1))
+      name: z.string().trim().min(1),
+      ingredients: z.array(z.string().trim().min(1))
       })).optional(),
     availability: z.object({
       menu: z.enum(['breakfast', 'lunch', 'dinner', 'dessert']),
@@ -206,20 +206,20 @@ export const createDishZSchema= z.object({
  */
 export const updateDishZSchema= z.object({
   body: z.object({
-    name: z.string().min(1),
+    name: z.string().trim().min(2),
     price: z.number().min(0),
     ingredients: z.array(z.object({
-      name: z.string().min(1),
-      quantity: z.string().min(1)
-    })).min(1),
+      name: z.string().trim().min(1),
+      quantity: z.string().trim().min(2)
+    })),
     allergens: z.array(z.object({
-      name: z.string().min(1),
-      ingredients: z.array(z.string().min(1))
+      name: z.string().trim().min(1),
+      ingredients: z.array(z.string().trim().min(1))
       })).optional(),
     availability: z.object({
       menu: z.enum(['breakfast', 'lunch', 'dinner', 'dessert']),
       special: z.boolean()
-    })
+    })  
   }),
 });
 

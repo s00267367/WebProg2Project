@@ -11,7 +11,7 @@ const dishController = new DishController();
 router.get('/', validate(dishQuerySchema), dishController.getDishes);
 router.get('/:id', validate(dishParamsSchema), dishController.getDishById);
 router.post('/', authenticateJWT, validate(createDishZSchema), dishController.createDish);
-router.put('/:id', authenticateJWT, validate(updateDishZSchema), dishController.updateDish);
+router.put('/:id', authenticateJWT, validate(updateDishZSchema), validate(dishParamsSchema), dishController.updateDish);
 router.delete('/:id', authenticateJWT, validate(dishParamsSchema), dishController.deleteDish);
 
 export default router;
