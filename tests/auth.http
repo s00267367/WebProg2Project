@@ -24,8 +24,9 @@ x-api-key: 1234567890
 }
 
 ###
-# @name login
 
+###
+# @name login
 POST {{endpoint}}/auth/login HTTP/1.1
 content-type: application/json
 
@@ -37,17 +38,12 @@ content-type: application/json
 @cookieValue = {{login.response.headers.Set-Cookie}}
 @accessToken = {{login.response.body.token}}
 
-DELETE {{endpoint}}/cars/6ab39ecab3abee1344f46830 HTTP/1.1
-content-type: application/json
-Authorization: Bearer {{accessToken}}
-
 ###
 # @name getME
 GET {{endpoint}}/auth/me HTTP/1.1
 content-type: application/json
 x-api-key: 1234567890
 Authorization: Bearer {{accessToken}}
-
 
 ###
 # @name refreshToken
@@ -58,3 +54,75 @@ Cookie: {{cookieValue}}
 # @name logout
 POST {{endpoint}}/auth/logout HTTP/1.1
 Cookie: {{cookieValue}}
+
+###
+# @name deleteWithNoToken
+DELETE {{endpoint}}/dishes/6ab39ecab3abee1344f46830 HTTP/1.1
+content-type: application/json
+
+###
+# @name deleteDishWithToken
+DELETE {{endpoint}}/dishes/6ab39ecab3abee1344f46830 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+# @name RegisterWithExistingEmail
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+  "name": "John Doe",
+  "email": "s00267367@atu.ie",
+  "password": "securepassword"
+}
+
+### Ownership Restriction Test Flow
+
+### 2. Login as User A to capture tokenA
+# @name loginUserA
+POST {{endpoint}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "owner@example.com",
+  "password": "Password123!"
+}
+
+### 3. User A creates a dish (capture dishId)
+# @name createdDish
+POST {{endpoint}}/dishes
+Authorization: Bearer {{loginUserA.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Owner Special Curry",
+  "price": 15.00,
+  "ingredients": [{ "name": "Chicken", "quantity": "200g" }],
+  "allergens": [{ "name": "Dairy", "ingredients": ["Cream"] }],
+  "availability": { "menu": "dinner", "special": false }
+}
+
+### 5. Login as User B to capture tokenB
+# @name loginUserB
+POST {{endpoint}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "other@example.com",
+  "password": "Password123!"
+}
+
+###User B tries to update User A's dish (Expect 403 Forbidden)
+# @name UpdateOtherUsersDish
+PUT {{endpoint}}/dishes/{{createdDish.response.body._id}}
+Authorization: Bearer {{loginUserB.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Hacked Dish Name",
+  "price": 1.00,
+  "ingredients": [{ "name": "Chicken", "quantity": "200g" }],
+  "allergens": [],
+  "availability": { "menu": "dinner", "special": false }
+}
