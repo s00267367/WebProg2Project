@@ -122,7 +122,7 @@ export const createDishZSchema= z.object({
     ingredients: z.array(z.object({
       name: z.string().trim().min(1),
       quantity: z.string().trim().min(2)
-    })),
+    })).min(1),
     allergens: z.array(z.object({
       name: z.string().trim().min(1),
       ingredients: z.array(z.string().trim().min(1))
@@ -211,7 +211,7 @@ export const updateDishZSchema= z.object({
     ingredients: z.array(z.object({
       name: z.string().trim().min(1),
       quantity: z.string().trim().min(2)
-    })),
+    })).min(1),
     allergens: z.array(z.object({
       name: z.string().trim().min(1),
       ingredients: z.array(z.string().trim().min(1))
