@@ -19,93 +19,46 @@ content-type: application/json
 x-api-key: 1234567890
 Authorization: Bearer {{accessToken}}
 
-//test data for creating new dishes
-
 {
-  "name": "Vegetable Soup",
-  "price": 6.00,
+  "name": "NEW Chocolate Cheesecake",
+  "price": 8.50,
   "ingredients": [
     {
-      "name": "carrots",
+      "name": "cream cheese",
+      "quantity": "150g"
+    },
+    {
+      "name": "dark chocolate",
       "quantity": "100g"
     },
     {
-      "name": "potatoes",
-      "quantity": "100g"
+      "name": "digestive biscuits",
+      "quantity": "80g"
     },
     {
-      "name": "onions",
+      "name": "butter",
+      "quantity": "40g"
+    },
+    {
+      "name": "sugar",
       "quantity": "50g"
-    },
-    {
-      "name": "vegetable stock",
-      "quantity": "300ml"
-    },
-    {
-      "name": "cream",
-      "quantity": "30ml"
     }
   ],
   "allergens": [
     {
       "name": "dairy",
-      "ingredients": ["cream"]
+      "ingredients": ["cream cheese", "butter", "dark chocolate"]
     },
     {
-      "name": "possible celery",
-      "ingredients": ["vegetable stock"]
+      "name": "gluten",
+      "ingredients": ["digestive biscuits"]
     }
   ],
   "availability": {
-    "menu": "lunch",
-    "special": false
+    "menu": "dessert",
+    "special": true
   }
 }
-
-# {
-#   "name": "Pancakes",
-#   "price": 7.50,
-#   "ingredients": [
-#     {
-#       "name": "flour",
-#       "quantity": "150g"
-#     },
-#     {
-#       "name": "milk",
-#       "quantity": "200ml"
-#     },
-#     {
-#       "name": "eggs",
-#       "quantity": "2"
-#     },
-#     {
-#       "name": "butter",
-#       "quantity": "20g"
-#     },
-#     {
-#       "name": "maple syrup",
-#       "quantity": "30ml"
-#     }
-#   ],
-#   "allergens": [
-#     {
-#       "name": "gluten",
-#       "ingredients": ["flour"]
-#     },
-#     {
-#       "name": "dairy",
-#       "ingredients": ["milk", "butter"]
-#     },
-#     {
-#       "name": "eggs",
-#       "ingredients": ["eggs"]
-#     }
-#   ],
-#   "availability": {
-#     "menu": "breakfast",
-#     "special": false
-#   }
-# }
 
 # {
 #   "name": "Caesar Salad",
@@ -156,6 +109,97 @@ Authorization: Bearer {{accessToken}}
 #   }
 # }
 
+//test data for creating new dishes
+
+# {
+#   "name": "Vegetable Soup",
+#   "price": 6.00,
+#   "ingredients": [
+#     {
+#       "name": "carrots",
+#       "quantity": "100g"
+#     },
+#     {
+#       "name": "potatoes",
+#       "quantity": "100g"
+#     },
+#     {
+#       "name": "onions",
+#       "quantity": "50g"
+#     },
+#     {
+#       "name": "vegetable stock",
+#       "quantity": "300ml"
+#     },
+#     {
+#       "name": "cream",
+#       "quantity": "30ml"
+#     }
+#   ],
+#   "allergens": [
+#     {
+#       "name": "dairy",
+#       "ingredients": ["cream"]
+#     },
+#     {
+#       "name": "possible celery",
+#       "ingredients": ["vegetable stock"]
+#     }
+#   ],
+#   "availability": {
+#     "menu": "lunch",
+#     "special": false
+#   }
+# }
+
+
+# {
+#   "name": "Pancakes",
+#   "price": 7.50,
+#   "ingredients": [
+#     {
+#       "name": "flour",
+#       "quantity": "150g"
+#     },
+#     {
+#       "name": "milk",
+#       "quantity": "200ml"
+#     },
+#     {
+#       "name": "eggs",
+#       "quantity": "2 eggs"
+#     },
+#     {
+#       "name": "butter",
+#       "quantity": "20g"
+#     },
+#     {
+#       "name": "maple syrup",
+#       "quantity": "30ml"
+#     }
+#   ],
+#   "allergens": [
+#     {
+#       "name": "gluten",
+#       "ingredients": ["flour"]
+#     },
+#     {
+#       "name": "dairy",
+#       "ingredients": ["milk", "butter"]
+#     },
+#     {
+#       "name": "eggs",
+#       "ingredients": ["eggs"]
+#     }
+#   ],
+#   "availability": {
+#     "menu": "breakfast",
+#     "special": false
+#   }
+
+# }
+
+
 # { 
 #   "name": "Brownie",
 #   "price": 8,
@@ -193,46 +237,6 @@ Authorization: Bearer {{accessToken}}
 #   }
 # }
 
-# {
-#   "name": "Chocolate Cheesecake",
-#   "price": 8.50,
-#   "ingredients": [
-#     {
-#       "name": "cream cheese",
-#       "quantity": "150g"
-#     },
-#     {
-#       "name": "dark chocolate",
-#       "quantity": "100g"
-#     },
-#     {
-#       "name": "digestive biscuits",
-#       "quantity": "80g"
-#     },
-#     {
-#       "name": "butter",
-#       "quantity": "40g"
-#     },
-#     {
-#       "name": "sugar",
-#       "quantity": "50g"
-#     }
-#   ],
-#   "allergens": [
-#     {
-#       "name": "dairy",
-#       "ingredients": ["cream cheese", "butter", "dark chocolate"]
-#     },
-#     {
-#       "name": "gluten",
-#       "ingredients": ["digestive biscuits"]
-#     }
-#   ],
-#   "availability": {
-#     "menu": "dessert",
-#     "special": true
-#   }
-# }
 
 # {
 #   "name": "Chicken Curry",
