@@ -8,34 +8,34 @@ export class DishController {
 /**
  * @openapi
  * /dishes:
-  get:
-    summary: Retrieve dishes, optionally filtered by menu or special status
-    tags:
-      - dishes
-    parameters:
-      - in: query
-        name: search
-        required: false
-        schema:
-          type: string
-      - in: query
-        name: menu
-        required: false
-        schema:
-          type: string
-          enum: [breakfast, lunch, dinner, dessert]
-      - in: query
-        name: special
-        required: false
-        schema:
-          type: boolean
-    responses:
-      200:
-        description: Successfully retrieved dishes
-      400:
-        description: Invalid query parameters
-      500:
-        description: Internal server error
+ *   get:
+ *     summary: Retrieve dishes, optionally filtered by search, menu, or special status
+ *     tags:
+ *       - dishes
+ *     parameters:
+ *       - in: query
+ *         name: search
+ *         required: false
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: menu
+ *         required: false
+ *         schema:
+ *           type: string
+ *           enum: [breakfast, lunch, dinner, dessert]
+ *       - in: query
+ *         name: special
+ *         required: false
+ *         schema:
+ *           type: boolean
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved dishes
+ *       400:
+ *         description: Invalid query parameters
+ *       500:
+ *         description: Internal server error
  */
   getDishes = async (req: Request, res: Response): Promise<void> => {
     const { search, menu, special } = req.query;
@@ -49,7 +49,7 @@ export class DishController {
     res.status(200).json(dishes);
   };
 
-  /**
+/**
 * @openapi
 * /dishes/{id}:
 *   get:
@@ -82,8 +82,8 @@ export class DishController {
  *     summary: Create a new dish
  *     tags:
  *       - dishes
- *    security:
- *     - bearerAuth: []
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:

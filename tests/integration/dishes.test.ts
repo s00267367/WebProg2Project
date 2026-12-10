@@ -1,6 +1,7 @@
 import request from "supertest";
 import { app } from "../../src/app";
 import { ObjectId } from "mongodb";
+import { testToken } from "../setup";
 
 let dishId : ObjectId;
 
@@ -10,6 +11,7 @@ describe ('POST /dishes', () => {
 
         const response = await request(app)
             .post('/api/v1/dishes')
+            .set('Authorization', `Bearer ${testToken}`)
             .send({
                 name: "Brownie",
                 price: 8,
@@ -53,13 +55,56 @@ describe ('POST /dishes', () => {
         console.log("Created dish with ID:", dishId);
     });
 
-});
+    it('fails to create because there is no token', async () => {
 
-describe ('POST /dishes', () => {
+        const response = await request(app)
+            .post('/api/v1/dishes')
+            .send({
+                name: "Brownie",
+                price: 8,
+                ingredients: [
+                    {
+                    name: "chocolate",
+                    quantity: "100g"
+                    },
+                    {
+                    name: "vegetable oil",
+                    quantity: "50ml"
+                    },
+                    {
+                    name: "sugar",
+                    quantity: "50g"
+                    },
+                    {
+                    name: "flour",
+                    quantity: "50g"
+                    }
+                ],
+                allergens: [
+                    {
+                    name: "dairy",
+                    ingredients: ["chocolate"]    
+                    },
+                    {
+                    name: "gluten",
+                    ingredients: ["flour"]
+                    }
+                ],
+                availability: {
+                    menu: "dessert",
+                    special: false
+                }
+            });
+
+
+        expect(response.status).toBe(401);
+        console.log("Created dish with ID:", dishId);
+    });
 
     it('it fails to create a valid dish due to missing ingredient field', async () => {
         const response = await request(app)
             .post('/api/v1/dishes')
+            .set('Authorization', `Bearer ${testToken}`)
             .send({
                 name: "Brownie",
                 price: 8, 
@@ -220,6 +265,7 @@ describe ('PUT /dishes/:id', () => {
     it('updates a dish by ID', async () => {
         const response = await request(app)
             .put(`/api/v1/dishes/${dishId}`)
+            .set('Authorization', `Bearer ${testToken}`)
             .send({
                 name: "Updated Brownie",
                 price: 10,
@@ -262,13 +308,11 @@ describe ('PUT /dishes/:id', () => {
         expect(response.body).toHaveProperty('price', 10);
         expect(response.body).toHaveProperty('availability.special', true);
     });
-});
-
-describe ('PUT /dishes/:id', () => {
 
     it('fails to update a dish by ID as it cannot be found', async () => {
         const response = await request(app)
             .put(`/api/v1/dishes/6acbec704c2f25fe28d5954b`)
+            .set('Authorization', `Bearer ${testToken}`)
             .send({
                 name: "Updated Brownie",
                 price: 10,
@@ -308,15 +352,55 @@ describe ('PUT /dishes/:id', () => {
 
         expect(response.status).toBe(404);
     });
-});
 
-describe ('PUT /dishes/:id', () => {
+    it('fails to update a dish by ID as it theres no token', async () => {
+        const response = await request(app)
+            .put(`/api/v1/dishes/6acbec704c2f25fe28d5954b`)
+            .send({
+                name: "Updated Brownie",
+                price: 10,
+                ingredients: [
+                    {
+                    name: "chocolate",
+                    quantity: "100g"
+                    },
+                    {
+                    name: "vegetable oil",
+                    quantity: "50ml"
+                    },
+                    {
+                    name: "sugar",
+                    quantity: "50g"
+                    },
+                    {
+                    name: "flour",
+                    quantity: "50g"
+                    }
+                ],
+                allergens: [
+                    {
+                    name: "dairy",
+                    ingredients: ["chocolate"]    
+                    },
+                    {
+                    name: "gluten",
+                    ingredients: ["flour"]
+                    }
+                ],
+                availability: {
+                    menu: "dessert",
+                    special: true
+                }
+            });
+
+        expect(response.status).toBe(401);
+    });
 
     it('fails to update a dish by ID due to invalid data (no name provided)', async () => {
         const response = await request(app)
             .put(`/api/v1/dishes/${dishId}`)
+            .set('Authorization', `Bearer ${testToken}`)
             .send({
-                
                 price: 10,
                 ingredients: [
                     {
@@ -357,17 +441,22 @@ describe ('PUT /dishes/:id', () => {
 });
 
 describe('DELETE /dishes/:id', () => {
-    it('deletes a dish by ID', async () => {
-        const response = await request(app)
-            .delete(`/api/v1/dishes/${dishId}`);
-        expect(response.status).toBe(200);
-    });
-});
-
-describe('DELETE /dishes/:id', () => {
-    it('fails to delete a dish by ID', async () => {
+    it('fails to delete a dish by ID because theres no token', async () => {
         const response = await request(app)
             .delete(`/api/v1/dishes/6acbec704c2f25fe28d5954b`);
+        expect(response.status).toBe(401);
+    });
+    it('deletes a dish by ID', async () => {
+        const response = await request(app)
+            .delete(`/api/v1/dishes/${dishId}`)
+            .set('Authorization', `Bearer ${testToken}`);;
+        expect(response.status).toBe(200);
+    });
+    it('fails to delete a dish by ID', async () => {
+        const response = await request(app)
+            .delete(`/api/v1/dishes/6acbec704c2f25fe28d5954b`)
+            .set('Authorization', `Bearer ${testToken}`);
         expect(response.status).toBe(404);
     });
 });
+

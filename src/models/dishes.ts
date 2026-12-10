@@ -42,9 +42,13 @@ export const dishParamsSchema = z.object({
 });
 
 /**
- * 
  * @openapi
  * components:
+ *   securitySchemes:
+ *     bearerAuth:
+ *       type: http
+ *       scheme: bearer
+ *       bearerFormat: JWT
  *   schemas:
  *     CreateDishInput:
  *       type: object
@@ -52,7 +56,6 @@ export const dishParamsSchema = z.object({
  *         - name
  *         - price
  *         - ingredients
- *         - allergens
  *         - availability
  *       properties:
  *         name:
@@ -60,7 +63,7 @@ export const dishParamsSchema = z.object({
  *           example: Chicken Curry
  *         price:
  *           type: number
- *           example: 14.50
+ *           example: 14.5
  *         ingredients:
  *           type: array
  *           items:
@@ -106,12 +109,12 @@ export const dishParamsSchema = z.object({
  *           properties:
  *             menu:
  *               type: string
+ *               enum: [breakfast, lunch, dinner, dessert]
  *               example: dinner
  *             special:
  *               type: boolean
  *               example: false
  */
-
 export const createDishZSchema= z.object({
   body: z.object({
     name: z.string().min(1),
@@ -132,7 +135,6 @@ export const createDishZSchema= z.object({
 });
 
 /**
- * 
  * @openapi
  * components:
  *   schemas:
@@ -142,7 +144,6 @@ export const createDishZSchema= z.object({
  *         - name
  *         - price
  *         - ingredients
- *         - allergens
  *         - availability
  *       properties:
  *         name:
@@ -150,9 +151,10 @@ export const createDishZSchema= z.object({
  *           example: Chicken Curry
  *         price:
  *           type: number
- *           example: 14.50
+ *           example: 14.5
  *         ingredients:
  *           type: array
+ *           minItems: 1
  *           items:
  *             type: object
  *             required:
@@ -196,12 +198,12 @@ export const createDishZSchema= z.object({
  *           properties:
  *             menu:
  *               type: string
+ *               enum: [breakfast, lunch, dinner, dessert]
  *               example: dinner
  *             special:
  *               type: boolean
  *               example: false
  */
-
 export const updateDishZSchema= z.object({
   body: z.object({
     name: z.string().min(1),
